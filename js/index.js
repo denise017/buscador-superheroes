@@ -16,6 +16,8 @@ const modal = document.querySelector(".modal");
 const modalBody = document.querySelector(".modal-body");
 const closeButton = document.querySelector(".close-button");
 
+const themeButton = document.querySelector("#theme-button");
+
 let allHeroes = [];
 let filteredHeroes = [];
 let currentPage = 1;
@@ -91,26 +93,24 @@ const openModal = (hero) => {
 
         <div class="modal-info">
             <h2>${hero.name}</h2>
-            <p>
-                <strong>Nombre completo:</strong>
-                ${hero.biography.fullName || "Desconocido"}
-            </p>
-            <p>
-                <strong>Editorial:</strong>
-                ${hero.biography.publisher || "Desconocida"}
-            </p>
-            <p>
-                <strong>Género:</strong>
-                ${hero.appearance.gender || "Desconocido"}
-            </p>
-            <p>
-                <strong>Alineación:</strong>
-                ${hero.biography.alignment || "Desconocida"}
-            </p>
-            <p>
-                <strong>Raza:</strong>
-                ${hero.appearance.race || "Desconocida"}
-            </p>
+
+            <p><strong>Nombre completo:</strong> ${hero.biography.fullName || "Desconocido"}</p>
+            <p><strong>Editorial:</strong> ${hero.biography.publisher || "Desconocida"}</p>
+            <p><strong>Alias:</strong> ${hero.biography.aliases.join(", ") || "Desconocido"}</p>
+            <p><strong>Lugar de nacimiento:</strong> ${hero.biography.placeOfBirth || "Desconocido"}</p>
+            <p><strong>Ocupación:</strong> ${hero.work.occupation || "Desconocida"}</p>
+            <p><strong>Altura:</strong> ${hero.appearance.height[1]}</p>
+            <p><strong>Peso:</strong> ${hero.appearance.weight[1]}</p>
+            <p><strong>Afiliaciones:</strong> ${hero.connections.groupAffiliation || "Desconocidas"}</p>
+
+            <h3>Estadísticas</h3>
+
+            <p><strong>Inteligencia:</strong> ${hero.powerstats.intelligence}</p>
+            <p><strong>Fuerza:</strong> ${hero.powerstats.strength}</p>
+            <p><strong>Velocidad:</strong> ${hero.powerstats.speed}</p>
+            <p><strong>Durabilidad:</strong> ${hero.powerstats.durability}</p>
+            <p><strong>Poder:</strong> ${hero.powerstats.power}</p>
+            <p><strong>Combate:</strong> ${hero.powerstats.combat}</p>
         </div>
     `;
 
@@ -234,6 +234,34 @@ modal.addEventListener("click", (event) => {
     if (event.target === modal) {
         closeModal();
     }
+});
+
+const updateThemeButton = () => {
+    if (document.body.classList.contains("dark-mode")) {
+        themeButton.textContent = "☀️";
+    } else {
+        themeButton.textContent = "🌙";
+    }
+};
+
+const savedTheme = localStorage.getItem("theme");
+
+if (savedTheme === "dark") {
+    document.body.classList.add("dark-mode");
+}
+
+updateThemeButton();
+
+themeButton.addEventListener("click", () => {
+    document.body.classList.toggle("dark-mode");
+
+    if (document.body.classList.contains("dark-mode")) {
+        localStorage.setItem("theme", "dark");
+    } else {
+        localStorage.setItem("theme", "light");
+    }
+
+    updateThemeButton();
 });
 
 getHeroes();
