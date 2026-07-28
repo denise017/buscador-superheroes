@@ -7,12 +7,15 @@ const previousButton = document.querySelector(".pagination .button:first-child")
 const nextButton = document.querySelector(".pagination .button:last-child");
 const pageText = document.querySelector(".page");
 
+const modal = document.querySelector(".modal");
+const modalBody = document.querySelector(".modal-body");
+const closeButton = document.querySelector(".close-button");
+
 let allHeroes = [];
 let filteredHeroes = [];
 let currentPage = 1;
 
 const heroesPerPage = 20;
-
 const getHeroes = async () => {
     try {
         const response = await fetch(
@@ -29,6 +32,27 @@ const getHeroes = async () => {
         heroesContainer.innerHTML =
             "<p>No se pudieron cargar los superhéroes.</p>";
     }
+};
+
+const openModal = (hero) => {
+    modalBody.innerHTML = `
+        <img
+            class="modal-image"
+            src="${hero.images.md}"
+            alt="${hero.name}"
+        >
+
+        <div class="modal-info">
+            <h2>${hero.name}</h2>
+            <p><strong>Nombre completo:</strong> ${hero.biography.fullName || "Desconocido"}</p>
+            <p><strong>Editorial:</strong> ${hero.biography.publisher || "Desconocida"}</p>
+            <p><strong>Género:</strong> ${hero.appearance.gender || "Desconocido"}</p>
+            <p><strong>Alineación:</strong> ${hero.biography.alignment || "Desconocida"}</p>
+            <p><strong>Raza:</strong> ${hero.appearance.race || "Desconocida"}</p>
+        </div>
+    `;
+
+    modal.classList.add("show");
 };
 
 const showHeroes = (heroes) => {
@@ -48,6 +72,9 @@ const showHeroes = (heroes) => {
             <h2 class="hero-name">${hero.name}</h2>
         `;
 
+        heroCard.addEventListener("click", () => {
+    openModal(hero);
+});
         heroesContainer.appendChild(heroCard);
     });
 };
@@ -119,5 +146,18 @@ alignmentFilter.addEventListener("change", filterHeroes);
 
 previousButton.addEventListener("click", goToPreviousPage);
 nextButton.addEventListener("click", goToNextPage);
+
+const closeModal = () => {
+    modal.classList.remove("show");
+};
+
+closeButton.addEventListener("click", closeModal);
+
+modal.addEventListener("click", (event) => {
+    if (event.target === modal) {
+        closeModal();
+    }
+});
+
 
 getHeroes();
