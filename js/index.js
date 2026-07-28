@@ -1,5 +1,7 @@
 const heroesContainer = document.querySelector(".heroes-container");
 const searchInput = document.querySelector("#search-input");
+const genderFilter = document.querySelector("#gender-filter");
+const alignmentFilter = document.querySelector("#alignment-filter");
 
 let allHeroes = [];
 
@@ -41,16 +43,32 @@ const showHeroes = (heroes) => {
     });
 };
 
-const searchHeroes = () => {
+const filterHeroes = () => {
     const searchValue = searchInput.value.toLowerCase();
+    const genderValue = genderFilter.value;
+    const alignmentValue = alignmentFilter.value;
 
     const filteredHeroes = allHeroes.filter((hero) => {
-        return hero.name.toLowerCase().includes(searchValue);
+        const matchesName = hero.name
+            .toLowerCase()
+            .includes(searchValue);
+
+        const matchesGender =
+            genderValue === "" ||
+            hero.appearance.gender === genderValue;
+
+        const matchesAlignment =
+            alignmentValue === "" ||
+            hero.biography.alignment === alignmentValue;
+
+        return matchesName && matchesGender && matchesAlignment;
     });
 
     showHeroes(filteredHeroes);
 };
 
-searchInput.addEventListener("input", searchHeroes);
+searchInput.addEventListener("input", filterHeroes);
+genderFilter.addEventListener("change", filterHeroes);
+alignmentFilter.addEventListener("change", filterHeroes);
 
 getHeroes();
