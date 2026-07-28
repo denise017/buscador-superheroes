@@ -2,9 +2,14 @@ const heroesContainer = document.querySelector(".heroes-container");
 const searchInput = document.querySelector("#search-input");
 const genderFilter = document.querySelector("#gender-filter");
 const alignmentFilter = document.querySelector("#alignment-filter");
+const publisherFilter = document.querySelector("#publisher-filter");
 
-const previousButton = document.querySelector(".pagination .button:first-child");
-const nextButton = document.querySelector(".pagination .button:last-child");
+const previousButton = document.querySelector(
+    ".pagination .button:first-child"
+);
+const nextButton = document.querySelector(
+    ".pagination .button:last-child"
+);
 const pageText = document.querySelector(".page");
 
 const modal = document.querySelector(".modal");
@@ -16,6 +21,7 @@ let filteredHeroes = [];
 let currentPage = 1;
 
 const heroesPerPage = 20;
+
 const getHeroes = async () => {
     try {
         const response = await fetch(
@@ -24,14 +30,55 @@ const getHeroes = async () => {
 
         const heroes = await response.json();
 
-        allHeroes = heroes;
-        filteredHeroes = heroes;
+       allHeroes = heroes;
+       filteredHeroes = heroes;
+       loadPublishers();
+       showCurrentPage();
 
-        showCurrentPage();
     } catch (error) {
         heroesContainer.innerHTML =
             "<p>No se pudieron cargar los superhéroes.</p>";
     }
+};
+
+const loadPublishers = () => {
+    publisherFilter.innerHTML =
+        '<option value="">Todas las editoriales</option>';
+
+    const validPublishers = [
+        "Marvel Comics",
+        "DC Comics",
+        "Dark Horse Comics",
+        "Image Comics",
+        "NBC - Heroes",
+        "George Lucas",
+        "HarperCollins",
+        "IDW Publishing",
+        "Icon Comics",
+        "J. K. Rowling",
+        "Shueisha",
+        "SyFy",
+        "Team Epic TV",
+        "Titan Books",
+        "Universal Studios",
+        "Wildstorm",
+        "ABC Studios"
+    ];
+
+    validPublishers.forEach((publisher) => {
+        if (
+            allHeroes.some(
+                (hero) => hero.biography.publisher === publisher
+            )
+        ) {
+            const option = document.createElement("option");
+
+            option.value = publisher;
+            option.textContent = publisher;
+
+            publisherFilter.appendChild(option);
+        }
+    });
 };
 
 const openModal = (hero) => {
@@ -44,11 +91,26 @@ const openModal = (hero) => {
 
         <div class="modal-info">
             <h2>${hero.name}</h2>
-            <p><strong>Nombre completo:</strong> ${hero.biography.fullName || "Desconocido"}</p>
-            <p><strong>Editorial:</strong> ${hero.biography.publisher || "Desconocida"}</p>
-            <p><strong>Género:</strong> ${hero.appearance.gender || "Desconocido"}</p>
-            <p><strong>Alineación:</strong> ${hero.biography.alignment || "Desconocida"}</p>
-            <p><strong>Raza:</strong> ${hero.appearance.race || "Desconocida"}</p>
+            <p>
+                <strong>Nombre completo:</strong>
+                ${hero.biography.fullName || "Desconocido"}
+            </p>
+            <p>
+                <strong>Editorial:</strong>
+                ${hero.biography.publisher || "Desconocida"}
+            </p>
+            <p>
+                <strong>Género:</strong>
+                ${hero.appearance.gender || "Desconocido"}
+            </p>
+            <p>
+                <strong>Alineación:</strong>
+                ${hero.biography.alignment || "Desconocida"}
+            </p>
+            <p>
+                <strong>Raza:</strong>
+                ${hero.appearance.race || "Desconocida"}
+            </p>
         </div>
     `;
 
@@ -73,8 +135,9 @@ const showHeroes = (heroes) => {
         `;
 
         heroCard.addEventListener("click", () => {
-    openModal(hero);
-});
+            openModal(hero);
+        });
+
         heroesContainer.appendChild(heroCard);
     });
 };
@@ -87,11 +150,14 @@ const showCurrentPage = () => {
 
     showHeroes(heroesToShow);
 
-    const totalPages = Math.ceil(filteredHeroes.length / heroesPerPage);
+    const totalPages = Math.ceil(
+        filteredHeroes.length / heroesPerPage
+    );
 
     pageText.textContent = `Página ${currentPage} de ${totalPages}`;
 
     previousButton.disabled = currentPage === 1;
+
     nextButton.disabled =
         currentPage === totalPages || totalPages === 0;
 };
@@ -100,6 +166,7 @@ const filterHeroes = () => {
     const searchValue = searchInput.value.toLowerCase();
     const genderValue = genderFilter.value;
     const alignmentValue = alignmentFilter.value;
+    const publisherValue = publisherFilter.value;
 
     filteredHeroes = allHeroes.filter((hero) => {
         const matchesName = hero.name
@@ -114,7 +181,16 @@ const filterHeroes = () => {
             alignmentValue === "" ||
             hero.biography.alignment === alignmentValue;
 
-        return matchesName && matchesGender && matchesAlignment;
+        const matchesPublisher =
+            publisherValue === "" ||
+            hero.biography.publisher === publisherValue;
+
+        return (
+            matchesName &&
+            matchesGender &&
+            matchesAlignment &&
+            matchesPublisher
+        );
     });
 
     currentPage = 1;
@@ -140,16 +216,17 @@ const goToNextPage = () => {
     }
 };
 
-searchInput.addEventListener("input", filterHeroes);
-genderFilter.addEventListener("change", filterHeroes);
-alignmentFilter.addEventListener("change", filterHeroes);
-
-previousButton.addEventListener("click", goToPreviousPage);
-nextButton.addEventListener("click", goToNextPage);
-
 const closeModal = () => {
     modal.classList.remove("show");
 };
+
+searchInput.addEventListener("input", filterHeroes);
+genderFilter.addEventListener("change", filterHeroes);
+alignmentFilter.addEventListener("change", filterHeroes);
+publisherFilter.addEventListener("change", filterHeroes);
+
+previousButton.addEventListener("click", goToPreviousPage);
+nextButton.addEventListener("click", goToNextPage);
 
 closeButton.addEventListener("click", closeModal);
 
@@ -158,6 +235,5 @@ modal.addEventListener("click", (event) => {
         closeModal();
     }
 });
-
 
 getHeroes();
