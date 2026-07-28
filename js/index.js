@@ -11,6 +11,7 @@ const nextButton = document.querySelector(
     ".pagination .button:last-child"
 );
 const pageText = document.querySelector(".page");
+const pageSelect = document.querySelector("#page-select");
 
 const modal = document.querySelector(".modal");
 const modalBody = document.querySelector(".modal-body");
@@ -142,6 +143,22 @@ const showHeroes = (heroes) => {
     });
 };
 
+const updatePageSelect = (totalPages) => {
+    pageSelect.innerHTML = "";
+
+    for (let page = 1; page <= totalPages; page++) {
+        const option = document.createElement("option");
+
+        option.value = page;
+        option.textContent = `Página ${page}`;
+
+        pageSelect.appendChild(option);
+    }
+
+    pageSelect.value = currentPage;
+    pageSelect.disabled = totalPages === 0;
+};
+
 const showCurrentPage = () => {
     const startIndex = (currentPage - 1) * heroesPerPage;
     const endIndex = startIndex + heroesPerPage;
@@ -154,12 +171,19 @@ const showCurrentPage = () => {
         filteredHeroes.length / heroesPerPage
     );
 
+updatePageSelect(totalPages);
+
     pageText.textContent = `Página ${currentPage} de ${totalPages}`;
 
     previousButton.disabled = currentPage === 1;
 
     nextButton.disabled =
         currentPage === totalPages || totalPages === 0;
+
+        pageSelect.addEventListener("change", () => {
+    currentPage = Number(pageSelect.value);
+    showCurrentPage();
+});
 };
 
 const filterHeroes = () => {
