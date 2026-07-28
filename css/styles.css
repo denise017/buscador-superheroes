@@ -105,6 +105,22 @@ body {
     font-weight: bold;
 }
 
+.page-select {
+    padding: 10px;
+    border: 2px solid #95d5b2;
+    border-radius: 8px;
+    background-color: white;
+    color: #1b4332;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+body.dark-mode .page-select {
+    background-color: #24352d;
+    color: #f1f7f3;
+    border-color: #4f8068;
+}
+
 .modal {
     display: none;
 }
