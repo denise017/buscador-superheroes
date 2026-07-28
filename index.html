@@ -14,27 +14,26 @@
     <main class="main">
         <section class="search-section">
             <input
-    class="search"
-    id="search-input"
-    type="text"
-    placeholder="Buscar superhéroe por nombre"
->
-
+            class="search"
+            id="search-input"
+            type="text"
+            placeholder="Buscar superhéroe por nombre"
+            >
             <div class="filters">
-                <select class="filter">
+                <select class="filter" id="gender-filter">
                     <option value="">Todos los géneros</option>
                     <option value="Male">Masculino</option>
                     <option value="Female">Femenino</option>
                 </select>
 
-                <select class="filter">
+                <select class="filter" id="alignment-filter">
                     <option value="">Todas las alineaciones</option>
                     <option value="good">Bueno</option>
                     <option value="bad">Malo</option>
                     <option value="neutral">Neutral</option>
                 </select>
             </div>
-        </section>
+            </section>
 
         <section class="heroes">
             <div class="heroes-container"></div>
