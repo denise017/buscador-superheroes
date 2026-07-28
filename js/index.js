@@ -1,4 +1,7 @@
 const heroesContainer = document.querySelector(".heroes-container");
+const searchInput = document.querySelector("#search-input");
+
+let allHeroes = [];
 
 const getHeroes = async () => {
     try {
@@ -8,9 +11,12 @@ const getHeroes = async () => {
 
         const heroes = await response.json();
 
-        showHeroes(heroes);
+        allHeroes = heroes;
+
+        showHeroes(allHeroes);
     } catch (error) {
-        heroesContainer.innerHTML = "<p>No se pudieron cargar los superhéroes.</p>";
+        heroesContainer.innerHTML =
+            "<p>No se pudieron cargar los superhéroes.</p>";
     }
 };
 
@@ -34,5 +40,17 @@ const showHeroes = (heroes) => {
         heroesContainer.appendChild(heroCard);
     });
 };
+
+const searchHeroes = () => {
+    const searchValue = searchInput.value.toLowerCase();
+
+    const filteredHeroes = allHeroes.filter((hero) => {
+        return hero.name.toLowerCase().includes(searchValue);
+    });
+
+    showHeroes(filteredHeroes);
+};
+
+searchInput.addEventListener("input", searchHeroes);
 
 getHeroes();
