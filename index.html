@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buscador de Superhéroes</title>
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="title">Buscador de Superhéroes</h1>
+    </header>
+
+    <main class="main">
+        <section class="search-section">
+            <input
+                class="search"
+                type="text"
+                placeholder="Buscar superhéroe por nombre"
+            >
+
+            <div class="filters">
+                <select class="filter">
+                    <option value="">Todos los géneros</option>
+                    <option value="Male">Masculino</option>
+                    <option value="Female">Femenino</option>
+                </select>
+
+                <select class="filter">
+                    <option value="">Todas las alineaciones</option>
+                    <option value="good">Bueno</option>
+                    <option value="bad">Malo</option>
+                    <option value="neutral">Neutral</option>
+                </select>
+            </div>
+        </section>
+
+        <section class="heroes">
+            <div class="heroes-container"></div>
+        </section>
+
+        <nav class="pagination">
+            <button class="button" type="button">Anterior</button>
+            <span class="page">Página 1</span>
+            <button class="button" type="button">Siguiente</button>
+        </nav>
+    </main>
+
+    <div class="modal">
+        <div class="modal-content">
+            <button class="close-button" type="button">×</button>
+        </div>
+    </div>
+
+    <script src="./js/index.js"></script>
+</body>
+</html>
